@@ -1,0 +1,559 @@
+This file contains documentation for all functions in intf.
+
+functions by category:
+
+// data
+
+void cmd_bins();
+
+	command-line arguments: (data index) (size of each bin)
+	
+	Breaks a list of numbers into bins, computes the average of each bin, and then computes
+	the average of all bin averages. The error on on the average of bin averages is also
+	given.
+	
+	(size of each bin) is the number of numbers in each bin.
+	
+void cmd_dd();
+
+	command-line arguments: (data index)
+	
+	Frees (data index) from memory.
+
+void cmd_disp();
+
+	command-line arguments: (data index) (first element) (last element)
+	
+	Prints the elements in the list between positions (first element) and (last element).
+
+void cmd_getvel2d();
+
+	command-line arguments: (parameters data index (starting time)) (parameters data index (ending time))
+	
+	Prints the velocity of the finger in 2D.
+
+void cmd_heights();
+
+	command-line arguments: (parameters data index)
+
+	Prints all height variables.  This is used for debugging.
+
+void cmd_intf2dadd();
+
+	command-line arguments: (parameters data index) (x coordinate data index) (average limit shape data index)
+	
+	Updates the limit shape in 2D.
+
+void cmd_intf2davg();
+
+	command-line arguments: (parameters data index) (x coordinate data index) (average limit shape data index) (number of runs)
+	
+	Takes the average of the limit shape in 2D over several realizations.
+
+void cmd_intf2ddat();
+
+	command-line arguments: (parameters data index) (x coordinate data index) (average limit shape data index)
+	
+	Creates a data structure for the limit shape in 2D.
+
+void cmd_sd();
+
+	Shows which data indices are free and which are occupied.
+
+// file
+
+void cmd_load2d();
+
+	command-line arguments: (data index) (file)
+
+	Loads the state of the 2d parameters structure from (file).
+
+void cmd_load2dnnn();
+
+	command-line arguments: (data index) (file)
+
+	Loads the state of the 2d parameters structure from (file).
+
+	This is used for the simulation with diagonal interactions.
+
+void cmd_load3d();
+
+	command-line arguments: (data index) (file) (size in bytes)
+	
+	Loads (file) into the 3d height array.
+	
+void cmd_load3davg();
+
+	command-line arguments: (data index) (file) (size in bytes)
+	
+	Loads (file) into the 3d average height array.
+	
+void cmd_save();
+
+	command-line arguments: (data index) (file)
+	
+	Saves (data index) into (file).
+	
+void cmd_save2d();
+
+	command-line arguments: (data index) (file)
+
+	Saves the state of the 2d parameters structure to (file).
+	It can be reloaded using `load2d'.
+
+void cmd_save3d();
+
+	command-line arguments: (data index) (file)
+	
+	Saves the 3d height array into (file).
+	
+void cmd_save3davg();
+
+	command-line arguments: (data index) (file)
+	
+	Saves the 3d average height array into (file).
+	
+void cmd_load4d();
+
+	command-line arguments: (data index) (file) (size in bytes)
+	
+	Loads (file) into the 4d height array.
+	
+void cmd_load4davg();
+
+	command-line arguments: (data index) (file) (size in bytes)
+	
+	Loads (file) into the 4d average height array.
+	
+void cmd_save4d();
+
+	command-line arguments: (data index) (file)
+	
+	Saves the 4d height array into (file).
+	
+void cmd_save4davg();
+
+	command-line arguments: (data index) (file)
+	
+	Saves the 4d average height array into (file).
+	
+void cmd_savetext();
+
+	command-line arguments: (data index) (file)
+	
+	Saves the data in (data index) in text format to (file).
+	
+void cmd_xy();
+
+	command-line arguments: (x data index) (y data index) (data file name)
+	
+	Saves the data in xy-format in a text data file.
+	
+// list
+
+(values for (list) are 0 (loop list), 1 (step list), or 2 (save list))
+
+void cmd_dl();
+
+	command-line arguments: (list) (list index)
+	
+	Deletes an entry from (list).
+	
+void cmd_sl();
+
+	command-line arguments: (list)
+	
+	Shows all entries in (list).
+
+// loop
+
+void cmd_lp();
+
+	command-line arguments: (loop index) (number of runs) (progress)
+	
+	Runs the simulation (number of runs) times.
+	
+	If `progress' is set to `1', then the progress of the simulation is output to the screen.
+	If `progress' is set to `0', then there are no status messages output to the screen.
+
+void cmd_lpseed();
+
+	command-line arguments: (loop index) (random number generator data index) (data index low) (data index high) (number of elements)
+	
+	Uses the values given by (data_index_high*2^32+data index_low) as random number seeds for future runs.
+	
+void cmd_tsc();
+
+	command-line arguments: (loop index) (random number generator data index)
+	
+	Uses the processor's time stamp as the 64-bit random number seed.
+
+// plot
+
+void cmd_an3d();
+
+	command-line arguments: (parameters data index) (flips data index) (edge alpha) (steps interval) (time delay) (maximum height relative to bottom) (save frames) (data file name) (plot file name)
+
+	Animates the 3d finger.
+	The initial interface must be saved first by plot3d.
+	The Matlab script generated by an3d is then run to animate the interface.
+	
+	`maximum height relative to bottom' determines how much of the finger to show in the
+	vertical direction.
+
+	`edge alpha' sets the EdgeAlpha property of the patches and can vary
+	continuously between 0 and 1.
+	This controls whether patch edges are opaque (1) or transparent (0).
+
+void cmd_an3drt();
+
+	command-line arguments: (parameters data index) (flips data index) (edge alpha) (time data index) (beginning time) (ending time) (time per interval) (time delay) (maximum height relative to bottom) (save frames) (data file name) (plot file name)
+
+	Animates the 3d finger.
+	The initial interface must be saved first by plot3d.
+	The Matlab script generated by an3drt is then run to animate the interface.
+	
+	`maximum height relative to bottom' determines how much of the finger to show in the
+	vertical direction.
+
+	`edge alpha' sets the EdgeAlpha property of the patches and can vary
+	continuously between 0 and 1.
+	This controls whether patch edges are opaque (1) or transparent (0).
+
+void cmd_diag3d();
+
+	command-line arguments: (parameters data index) (data file name) (average)
+
+	Plots the 2d diagonal slice of the 3d curve after the specified number of steps have elapsed.
+	z is plotted vs. x.
+	
+	If `average' is set to `1', `diag3d' plots the interface averaged over many time steps.
+	Otherwise, it plots the interface at the end of the simulation.
+
+void cmd_diag4d();
+
+	command-line arguments: (parameters data index) (data file name) (average)
+
+	Plots the 2d diagonal slice of the 4d curve after the specified number of steps have elapsed.
+	z is plotted vs. x.
+
+	If `average' is set to `1', `diag4d' plots the interface averaged over many time steps.
+	Otherwise, it plots the interface at the end of the simulation.
+
+void cmd_plane3da();
+
+	command-line arguments: (parameters data index) (data file name) (average) (x_0) (y_0)
+
+	Plots a 2d slice of the 3d curve after the specified number of steps have elapsed.
+	z is plotted vs. a, and the point (x,y) lies on the plane.
+	
+	a and b are defined as:
+	
+	a = ((x-x_0) + (y-y_0))/2
+	b = ((x-x_0) - (y-y_0))/2
+	
+	The planes along the a and b directions are used to compute the mixed derivative d^2h/dx/dy.
+
+	If `average' is set to `1', `plane3d' plots the interface averaged over many time steps.
+	Otherwise, it plots the interface at the end of the simulation.
+
+void cmd_plane3db();
+
+	command-line arguments: (parameters data index) (data file name) (average) (x_0) (y_0)
+
+	Plots a 2d slice of the 3d curve after the specified number of steps have elapsed.
+	z is plotted vs. b, and the point (x,y) lies on the plane.
+	
+	a and b are defined as:
+	
+	a = ((x-x_0) + (y-y_0))/2
+	b = ((x-x_0) - (y-y_0))/2
+	
+	The planes along the a and b directions are used to compute the mixed derivative d^2h/dx/dy.
+
+	If `average' is set to `1', `plane3d' plots the interface averaged over many time steps.
+	Otherwise, it plots the interface at the end of the simulation.
+
+void cmd_plane3dx();
+
+	command-line arguments: (parameters data index) (data file name) (average) (y)
+
+	Plots a 2d slice of the 3d curve after the specified number of steps have elapsed.
+	z is plotted vs. x.
+
+	If `average' is set to `1', `plane3d' plots the interface averaged over many time steps.
+	Otherwise, it plots the interface at the end of the simulation.
+
+void cmd_plane3dy();
+
+	command-line arguments: (parameters data index) (data file name) (average) (x)
+
+	Plots a 2d slice of the 3d curve after the specified number of steps have elapsed.
+	z is plotted vs. y.
+
+	If `average' is set to `1', `plane3d' plots the interface averaged over many time steps.
+	Otherwise, it plots the interface at the end of the simulation.
+
+void cmd_plane4dx();
+
+	command-line arguments: (parameters data index) (data file name) (average) (y) (q)
+
+	Plots a 2d slice of the 4d curve after the specified number of steps have elapsed.
+	z is plotted vs. x.
+
+	If `average' is set to `1', `plane4d' plots the interface averaged over many time steps.
+	Otherwise, it plots the interface at the end of the simulation.
+
+void cmd_plane4dy();
+
+	command-line arguments: (parameters data index) (data file name) (average) (x) (q)
+
+	Plots a 2d slice of the 4d curve after the specified number of steps have elapsed.
+	z is plotted vs. y.
+
+	If `average' is set to `1', `plane4d' plots the interface averaged over many time steps.
+	Otherwise, it plots the interface at the end of the simulation.
+
+void cmd_plane4dq();
+
+	command-line arguments: (parameters data index) (data file name) (average) (x) (y)
+
+	Plots a 2d slice of the 4d curve after the specified number of steps have elapsed.
+	z is plotted vs. q.
+
+	If `average' is set to `1', `plane4d' plots the interface averaged over many time steps.
+	Otherwise, it plots the interface at the end of the simulation.
+
+void cmd_plot2d();
+
+	command-line arguments: (parameters data index) (data file name)
+
+	Plots the 2d finger.
+	z is plotted vs. x.
+
+void cmd_plot3d();
+
+	command-line arguments: (parameters data index) (edge alpha) (maximum height relative to bottom) (data file name) (plot file name)
+
+	Plots the 3d finger.
+
+	`maximum height relative to bottom' determines how much of the finger to show in the
+	vertical direction.
+
+	`edge alpha' sets the EdgeAlpha property of the patches and can vary
+	continuously between 0 and 1.
+	This controls whether patch edges are opaque (1) or transparent (0).
+
+// run
+
+void cmd_run2d();
+
+	command-line arguments: (parameters data index)
+	
+	Begins evolving the 2d interface.
+
+void cmd_run2dnnn();
+
+	command-line arguments: (parameters data index)
+	
+	Begins evolving the 2d interface.
+
+void cmd_run3d();
+
+	command-line arguments: (parameters data index)
+	
+	Begins evolving the 3d interface.
+
+void cmd_run4d();
+
+	command-line arguments: (parameters data index)
+	
+	Begins evolving the 4d interface.
+
+// save
+
+void cmd_fs();
+
+	command-line arguments: (save data index) (parameters data index) (final steps data index) (number of runs)
+
+	Saves the steps at the end of each run.
+
+void cmd_ft();
+
+	command-line arguments: (save data index) (parameters data index) (final time data index) (number of runs)
+
+	Saves the time at the end of each run.
+
+// set
+
+void cmd_cpcur();
+	
+	command-line arguments: (parameters data index)
+
+	Copies the current height configuration into the initial height configuration.
+
+void cmd_rnglcg();
+
+	command-line arguments: (random number generator data index)
+
+	Creates a data structure for the linear congruential random number generator.
+
+void cmd_rngmt();
+
+	command-line arguments: (random number generator data index)
+
+	Creates a data structure for the Mersenne twister random number generator.
+
+void cmd_seed();
+
+	command-line arguments: (random number generator data index) (seed low) (seed high)
+	
+	Sets (seed_high*2^32+seed_low) as the seed of the random number generator.
+	
+void cmd_set2d();
+
+	command-line arguments: (parameters data index) (random number generator data index) (x length) (maximum number of steps) (maximum time)
+	
+	Creates a data structure for the interface evolution in 2d and sets parameters of the interface.
+	
+	The simulation runs until either the maximum number of allowed steps have elapsed or until the maximum
+	allowed time has elapsed.
+	If the maximum number of steps is specified, then the maximum time must be set to zero.
+	If the maximum time is specified, then the maximum number of steps must be set to zero.
+	
+void cmd_set2dnnn();
+
+	command-line arguments: (parameters data index) (random number generator data index) (x length) (maximum number of steps) (maximum time) (rate factor) (factor for rescaling time)
+	
+	Creates a data structure for the interface evolution in 2d and sets parameters of the interface.
+	This function is for next-nearest-neighbor ferromagnetic interactions.
+	
+	The simulation runs until either the maximum number of allowed steps have elapsed or until the maximum
+	allowed time has elapsed.
+	If the maximum number of steps is specified, then the maximum time must be set to zero.
+	If the maximum time is specified, then the maximum number of steps must be set to zero.
+	
+void cmd_set3d();
+
+	command-line arguments: (parameters data index) (random number generator data index) (x length) (y length) (maximum number of steps) (maximum time)
+	
+	Creates a data structure for the interface evolution in 3d and sets parameters of the interface.
+	
+	The simulation runs until either the maximum number of allowed steps have elapsed or until the maximum
+	allowed time has elapsed.
+	If the maximum number of steps is specified, then the maximum time must be set to zero.
+	If the maximum time is specified, then the maximum number of steps must be set to zero.
+	
+void cmd_set4d();
+
+	command-line arguments: (parameters data index) (random number generator data index) (x length) (y length) (q length) (maximum number of steps) (maximum time)
+	
+	Creates a data structure for the interface evolution in 4d and sets parameters of the interface.
+	
+	The simulation runs until either the maximum number of allowed steps have elapsed or until the maximum
+	allowed time has elapsed.
+	If the maximum number of steps is specified, then the maximum time must be set to zero.
+	If the maximum time is specified, then the maximum number of steps must be set to zero.
+	
+void cmd_settsc();
+
+	command-line arguments: (random number generator data index)
+	
+	Uses the processor's time stamp as the 64-bit random number seed.
+
+// step
+
+void cmd_avgh3d();
+
+	command-line arguments: (step index) (parameters data index) (trigger data index) (starting time)
+	
+	If the time elapsed is greater than `starting time', then after each trigger event, `avgh'
+	updates the average heights.
+
+void cmd_avgh4d();
+
+	command-line arguments: (step index) (parameters data index) (trigger data index) (starting time)
+	
+	If the time elapsed is greater than `starting time', then after each trigger event, `avgh'
+	updates the average heights.
+
+void cmd_checkgt0();
+
+	command-line arguments: (step index) (parameters data index)
+	
+	Stops the simulation when all heights are greater than zero.
+
+	This is used for testing to determine a suitable time to begin measurements.
+
+void cmd_checkgt2L();
+
+	command-line arguments: (step index) (parameters data index)
+	
+	Stops the simulation when all heights are greater than 2L.
+	(2L equals xlen.)
+
+	This is used for testing to determine a suitable time to begin measurements.
+
+void cmd_flips();
+
+	command-line arguments: (step index) (parameters data index) (flips data index)
+	
+	Saves the history of the interface motion.
+	
+void cmd_time();
+
+	command-line arguments: (step index) (parameters data index) (trigger data index) (time data index)
+	
+	Saves the time at each trigger event.
+
+void cmd_trigs();
+
+	command-line arguments: (step index) (parameters data index) (trigger data index) (steps per interval) (progress)
+	
+	Sets up a trigger data structure that signals to other functions after every interval of
+	`steps per interval' steps has elapsed.
+	
+	If `progress' is set to `1', then the progress of the simulation is output to the screen.
+	If `progress' is set to `0', then there are no status messages output to the screen.
+
+	All trigger functions should be inserted before other functions in the step array.
+	
+void cmd_trigt();
+
+	command-line arguments: (step index) (parameters data index) (trigger data index) (time per interval) (progress)
+	
+	Sets up a trigger data structure that signals to other functions after every interval of
+	`time per interval' time has elapsed.
+	
+	If `progress' is set to `1', then the progress of the simulation is output to the screen.
+	If `progress' is set to `0', then there are no status messages output to the screen.
+	
+	All trigger functions should be inserted before other functions in the step array.
+
+void cmd_vel2d();
+
+	command-line arguments: (step index) (parameters data index) (trigger data index) (velocity data index)
+	
+	Computes the average vertical interface velocity after each trigger event and saves the
+	velocity data.
+
+void cmd_vel();
+
+	command-line arguments: (step index) (parameters data index) (trigger data index) (velocity data index)
+	
+	Computes the average vertical interface velocity after each trigger event and saves the
+	velocity data.
+
+void cmd_vel4d();
+
+	command-line arguments: (step index) (parameters data index) (trigger data index) (velocity data index)
+	
+	Computes the average vertical interface velocity after each trigger event and saves the
+	velocity data.
+
+void cmd_volume();
+
+	command-line arguments: (step index) (parameters data index) (trigger data index) (volume data index)
+	
+	Computes the eroded volume after each trigger event.
+
